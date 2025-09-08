@@ -1,15 +1,15 @@
 services:
   backend:
-    # image: ${CI_REGISTRY_IMAGE}/sausage-backend:${BACKEND_VERSION}
-    image: momo-store-backend:${VERSION}
+    image: ${CI_REGISTRY_IMAGE}/momo-store-backend:${BACKEND_VERSION}
+    # image: momo-store-backend:${VERSION}
     container_name: momo-store-backend
     networks:
       - momo-store
     expose:
       - "8081"
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    # build:
+    #   context: ./backend
+    #   dockerfile: Dockerfile
     healthcheck:
       test: curl --fail -s http://localhost:8081/pruducts
       interval: 30s
@@ -18,8 +18,8 @@ services:
       retries: 6
  
   frontend:
-    # image: ${CI_REGISTRY_IMAGE}/sausage-frontend:${FRONTEND_VERSION}
-    image: momo-store-frontend:${VERSION}
+    image: ${CI_REGISTRY_IMAGE}/momo-store-frontend:${FRONTEND_VERSION}
+    # image: momo-store-frontend:${VERSION}
     container_name: momo-store-frontend
     networks:
       - momo-store 
@@ -29,9 +29,9 @@ services:
       - "/var/run/docker.sock:/tmp/docker.sock:ro"
     depends_on:
       - backend
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    # build:
+    #   context: ./frontend
+    #   dockerfile: Dockerfile
 
 networks:
   momo-store:
