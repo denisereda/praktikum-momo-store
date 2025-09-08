@@ -32,6 +32,6 @@ COPY ./default.conf /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx --from=builder /app/dist ./frontend
 
 # Экспонируем порт и устанавливаем команду старта
-EXPOSE 80
+EXPOSE 8080
 USER nginx
 CMD ["nginx", "-g", "daemon off;"]
