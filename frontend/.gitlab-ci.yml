@@ -49,6 +49,17 @@ upload-image:
   needs:
     - build
 
+check-sast:
+  stage: test
+  image: sonarsource/sonar-scanner-cli
+  script: 
+    - cd frontend
+    - sonar-scanner -Dsonar.projectKey="${SONAR_LOGIN_FRONT}" -Dsonar.sources=. -Dsonar.host.url="${SONARQUBE_URL}" -Dsonar.login="${SONAR_PROJECT_KEY_FRONT}"
+  needs:
+    - build
+  # Для ускорения прогона
+  when: manual
+
 # deploy:
 #   stage: deploy
 #   image: docker:latest
@@ -145,31 +156,20 @@ upload-image:
 #     action: start
 #   when: manual
 
-check-sast:
-  stage: test
-  image: sonarsource/sonar-scanner-cli
-  script: 
-    - cd frontend
-    - sonar-scanner -Dsonar.projectKey="${SONAR_LOGIN_FRONT}" -Dsonar.sources=. -Dsonar.host.url="${SONARQUBE_URL}" -Dsonar.login="${SONAR_PROJECT_KEY_FRONT}"
-  needs:
-    - build
-  # Для ускорения прогона
-  when: manual
-
-release-notification:
-  stage: notify
-  only:
-    changes:
-    - frontend/**/*
-    variables:
-      - '$CI_COMMIT_MESSAGE =~ /send message/'  
-  script:
-    - |
-      ARTIFACTS_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build"
-      MESSAGE='{"chat_id": "$TLG_BOT_CHAT_ID", "text": "Середа Денис собрал приложение frontend: '${ARTIFACTS_URL}'"}'
-      curl -X POST \
-      -H "Content-Type: application/json" \
-      -d "${MESSAGE}" \
-      https://api.telegram.org/bot$TLG_BOT_TOKEN/sendMessage
-  needs:
-    - build
+# release-notification:
+#   stage: notify
+#   only:
+#     changes:
+#     - frontend/**/*
+#     variables:
+#       - '$CI_COMMIT_MESSAGE =~ /send message/'  
+#   script:
+#     - |
+#       ARTIFACTS_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build"
+#       MESSAGE='{"chat_id": "$TLG_BOT_CHAT_ID", "text": "Середа Денис собрал приложение frontend: '${ARTIFACTS_URL}'"}'
+#       curl -X POST \
+#       -H "Content-Type: application/json" \
+#       -d "${MESSAGE}" \
+#       https://api.telegram.org/bot$TLG_BOT_TOKEN/sendMessage
+#   needs:
+#     - build
