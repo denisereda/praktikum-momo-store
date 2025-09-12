@@ -1,0 +1,123 @@
+global:
+  appVersion: 0.0.0
+  ImagePullSecretsName: momo-store-docker-config-secret
+  imageRepoPath: "gitlab.praktikum-services.ru:5050/std-int-006-16/momo-store"
+  revisionHistoryLimit: 12
+  imagePullPolicy: Always
+
+backend:
+  annotations:
+    prometheus.io/path: /metrics
+    prometheus.io/port: "8081"
+    prometheus.io/scrape: "true"
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 20%
+  ports:
+    - name: https
+      containerPort: 8081
+  service:
+    ports:
+      - port: 8081
+        protocol: TCP
+        targetPort: 8081
+  resources:
+    requests:
+      cpu: 250m
+      memory: 500Mi
+    limits:
+      cpu: 500m
+      memory: 1000Mi
+  vpa:
+    updatePolicy:
+      updateMode: "Off"
+    resourcePolicy:
+      containerPolicies:
+        - containerName: "*"
+          minAllowed:
+            cpu: 125m
+            memory: 250Mi
+          maxAllowed:
+            cpu: 400m
+            memory: 900Mi
+          controlledResources: [cpu, memory]
+          controlledValues: RequestsAndLimits     
+  livenessProbe:
+    httpGet:
+      path: /metrics
+      port: 8081
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    timeoutSeconds: 2
+    failureThreshold: 6
+  readinessProbe:
+    httpGet:
+      path: /products
+      port: 8081
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    timeoutSeconds: 2
+    failureThreshold: 6
+
+frontend:
+  ingress:
+    tls:
+      - hosts:
+          - "std-int-006-16.k8s.praktikum-services.tech"
+        secretName: ingress-tls-cert
+    rules:
+      - host: "std-int-006-16.k8s.praktikum-services.tech"
+        http:
+          paths:
+            - path: /
+              pathType: Prefix
+              backend:
+                service:
+                  name: momo-store-frontend
+                  port:
+                    number: 8080
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 20%
+  ports:
+    - name: https
+      containerPort: 8080
+  service:
+    ports:
+      - port: 8080
+        protocol: TCP
+        targetPort: 8080
+  resources:
+    requests:
+      cpu: 250m
+      memory: 500Mi
+    limits:
+      cpu: 500m
+      memory: 1000Mi
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 8080
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    timeoutSeconds: 2
+    failureThreshold: 6
+  readinessProbe:
+    httpGet:
+      path: /products
+      port: 8080
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    timeoutSeconds: 2
+    failureThreshold: 6
+  volumes:
+    nginx-config-volume:
+      type: configMap
+      configMapName: nginx-config
+      mountPath: /etc/nginx/conf.d
