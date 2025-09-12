@@ -49,37 +49,33 @@ upload-chart:
      echo $CMD
      eval $CMD
 
-# deploy:
-#   stage: deploy
-#   image: alpine/helm:latest
-#   rules:
-#     - changes:
-#         - helm/**
-#         - .gitlab-ci.yaml
-#       when: always
-#     - when: never
-#   before_script:
-#     - mkdir -p ~/.kube
-#     - echo "$KUBE_CONFIG_BASE64" | base64 -d > ~/.kube/config
-#     # Добавим адрес артефактория Helm в систему и обновим локальный индекс
-#     - helm repo add ${LOCAL_REPO_NAME} ${NEXUS_HELM_REPO_URL} --username ${NEXUS_REPO_USER} --password ${NEXUS_REPO_PASS}
-#     - helm repo update
-#     # Стянем chart нужной версии
-#     - helm pull ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
-#     - helm template ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} --set backend.secrets.SPRING_DATASOURCE_USERNAME.value=XXXXX
-#   script:
-#     - |
-#      helm upgrade --install ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} \
-#      --set backend.secrets.SPRING_DATASOURCE_USERNAME.value=${PSQL_USER} \
-#      --set backend.secrets.SPRING_DATASOURCE_PASSWORD.value=${PSQL_PASSWORD} \
-#      --set backend.secrets.SPRING_DATA_MONGODB_URI.value=${MONGO_URI} \
-#      --set backend-report.secrets.DB.value=${MONGO_URI}
-#   after_script:
-#     - rm -f ~/.kube/config
-#   needs:
-#     - upload-chart
-#     - build-backend
-#     - build-frontend
-#   environment:
-#     name: deploy
-#     url: https://std-int-006-16.k8s.praktikum-services.tech/
+deploy:
+  stage: deploy
+  image: alpine/helm:latest
+  rules:
+    - changes:
+        - helm/**
+        - .gitlab-ci.yaml
+      when: always
+    - when: never
+  before_script:
+    - mkdir -p ~/.kube
+    - echo "$KUBE_CONFIG_BASE64" | base64 -d > ~/.kube/config
+    # Добавим адрес артефактория Helm в систему и обновим локальный индекс
+    - helm repo add ${LOCAL_REPO_NAME} ${NEXUS_HELM_REPO_URL} --username ${NEXUS_REPO_USER} --password ${NEXUS_REPO_PASS}
+    - helm repo update
+    # Стянем chart нужной версии
+    - helm pull ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
+    # - helm template ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} --set backend.secrets.SPRING_DATASOURCE_USERNAME.value=XXXXX
+  script:
+    - |
+     helm upgrade --install ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
+  after_script:
+    - rm -f ~/.kube/config
+  needs:
+    - upload-chart
+    - build-backend
+    - build-frontend
+  environment:
+    name: deploy
+    url: https://std-int-006-16.k8s.praktikum-services.tech/

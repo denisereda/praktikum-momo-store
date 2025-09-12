@@ -1,6 +1,6 @@
 global:
   appVersion: 0.0.0
-  ImagePullSecretsName: docker-config-secret
+  ImagePullSecretsName: momo-store-docker-config-secret
   imageRepoPath: "gitlab.praktikum-services.ru:5050/std-int-006-16/momo-store"
   revisionHistoryLimit: 12
   imagePullPolicy: Always
@@ -76,7 +76,7 @@ frontend:
               pathType: Prefix
               backend:
                 service:
-                  name: std-int-006-16-momo-store-frontend
+                  name: momo-store-frontend
                   port:
                     number: 8080
   replicas: 1
