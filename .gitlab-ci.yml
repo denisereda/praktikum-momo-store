@@ -45,8 +45,8 @@ terraform-apply:
     - export AWS_SECRET_ACCESS_KEY=${INFRA_AWS_SECRET_ACCESS_KEY}
     - cd terraform
     - terraform init
-    - terraform plan -var='yc_app_namespace=${INFRA_YC_APP_NAME}'
-    # - terraform apply -auto-approve -var='yc_app_namespace=${INFRA_YC_APP_NAME}'
+    - terraform plan -var="yc_app_namespace=${INFRA_YC_APP_NAME}"
+    - terraform apply -auto-approve -var="yc_app_namespace=${INFRA_YC_APP_NAME}"
     # - yc compute instance get $(terraform output -raw cluster_name)
     # - yc managed-kubernetes cluster get-credentials "${INFRA_YC_APP_NAME}-k8s-cluster" --external
   #   - some
