@@ -22,7 +22,7 @@ terraform-apply:
     - changes:
         - terraform/**
         - .gitlab-ci.yaml
-      when: always
+      when: on_success
     - when: never
   before_script:
     # Скопируем файл конфиграции Terraform
