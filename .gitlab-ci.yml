@@ -32,8 +32,12 @@ terraform-apply:
     - curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash
     - export PATH=$PATH:/root/yandex-cloud/bin
     # Создаем временный файл config.yaml из переменной окружения
-    - echo "$YC_CONFIG_YAML" | base64 -d > config.yaml
-    - yc init --profile config.yaml
+    # - echo "$YC_CONFIG_YAML" | base64 -d > config.yaml
+    # - yc init --profile config.yaml
+    - yc config profile create default
+    - yc config set folder-id ${INFRA_YC_FOLDER_ID}
+    - yc config set cloud-id ${INFRA_YC_CLOUD_ID}
+    - yc config set token ${INFRA_YC_TOKEN}
     - yc vpc network list
     - rm config.yaml  # Удаляем временный файл конфигурации
   script:
