@@ -39,7 +39,6 @@ terraform-apply:
     - yc config set cloud-id ${INFRA_YC_CLOUD_ID}
     - yc config set token ${INFRA_YC_TOKEN}
     - yc vpc network list
-    - rm config.yaml  # Удаляем временный файл конфигурации
   script:
     - echo "Hello!"
     - export ${INFRA_AWS_ACCESS_KEY_ID}
