@@ -1,0 +1,16 @@
+#cloud-config
+groups:
+  - ubuntu: [root,sys]
+  - dsereda
+
+users:
+  - default
+  - name: dsereda
+    gecos: dsereda
+    shell: /bin/bash
+    primary_group: dsereda
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+    lock_passwd: false
+    ssh_authorized_keys:
+      - ${key}
