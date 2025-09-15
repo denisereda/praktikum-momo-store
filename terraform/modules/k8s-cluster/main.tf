@@ -2,7 +2,7 @@
 locals {
   sa_name = format("%s-%s", var.yc_app_namespace, "k8s-sa")
   sg_name = format("%s-%s", var.yc_app_namespace, "k8s-sg")
-  cluster_name = format("%s-%s", var.yc_app_namespace, "k8s")
+  cluster_name = format("%s-%s", var.yc_app_namespace, "k8s-cluster")
   node_group_name = format("%s-%s", var.yc_app_namespace, "node-group")
   kms_key_name = format("%s-%s", var.yc_app_namespace, "k8s-key")  
 }
@@ -23,17 +23,17 @@ resource "yandex_resourcemanager_folder_iam_member" "k8s-editor" {
   member    = "serviceAccount:${yandex_iam_service_account.k8s-sa.id}"
 }
 
-resource "yandex_resourcemanager_folder_iam_member" "k8s-admin" {
-  folder_id = var.yc_folder_id
-  role      = "admin"
-  member    = "serviceAccount:${yandex_iam_service_account.k8s-sa.id}"
-}
+# resource "yandex_resourcemanager_folder_iam_member" "k8s-admin" {
+#   folder_id = var.yc_folder_id
+#   role      = "admin"
+#   member    = "serviceAccount:${yandex_iam_service_account.k8s-sa.id}"
+# }
 
-resource "yandex_resourcemanager_folder_iam_member" "vpc-user" {
-  folder_id = var.yc_folder_id
-  role      = "vpc.user"
-  member    = "serviceAccount:${yandex_iam_service_account.k8s-sa.id}"
-}
+# resource "yandex_resourcemanager_folder_iam_member" "vpc-user" {
+#   folder_id = var.yc_folder_id
+#   role      = "vpc.user"
+#   member    = "serviceAccount:${yandex_iam_service_account.k8s-sa.id}"
+# }
 
 # ----------------Группы безопасности для кластера k8s----------------
 resource "yandex_vpc_security_group" "k8s-sg" {
@@ -83,7 +83,7 @@ resource "yandex_kms_symmetric_key" "k8s-key" {
 }
 
 # ----------------Кластер k8s----------------
-resource "yandex_kubernetes_cluster" "k8s" {
+resource "yandex_kubernetes_cluster" "k8s-cluster" {
   name        = local.cluster_name
   network_id  = var.network_id
 
@@ -125,7 +125,7 @@ resource "yandex_kubernetes_cluster" "k8s" {
 }
 
 resource "yandex_kubernetes_node_group" "nodes" {
-  cluster_id = yandex_kubernetes_cluster.k8s.id
+  cluster_id = yandex_kubernetes_cluster.k8s-cluster.id
   name       = local.node_group_name
   
   instance_template {

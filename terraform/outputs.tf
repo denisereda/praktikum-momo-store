@@ -1,7 +1,6 @@
-output "kubeconfig" {
-  description = "Kubernetes configuration for cluster access"
-  value       = module.k8s_cluster.kubeconfig
-  sensitive = true
+output "cluster_name" {
+  description = "Kubernetes cluster name"
+  value       = module.k8s_cluster.cluster_name
 }
 
 # output "cluster_external_endpoint" {

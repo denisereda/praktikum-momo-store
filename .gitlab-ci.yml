@@ -6,6 +6,7 @@ stages:
 # INFRA_AWS_SECRET_ACCESS_KEY
 # INFRA_YC_CONFIG_YAML_BASE64
 # INFRA_TERRAFORM_CONFIG_BASE64
+# INFRA_YC_APP_NAME
 
 
 variables:
@@ -40,11 +41,12 @@ terraform-apply:
     - yc config set token ${INFRA_YC_TOKEN}
     - yc vpc network list
   script:
-    - echo "Hello!"
     - export AWS_ACCESS_KEY_ID=${INFRA_AWS_ACCESS_KEY_ID}
     - export AWS_SECRET_ACCESS_KEY=${INFRA_AWS_SECRET_ACCESS_KEY}
     - cd terraform
     - terraform init
-    - terraform plan
-  # needs:
+    - terraform plan -var='yc_app_namespace=${INFRA_YC_APP_NAME}'
+    # - terraform apply -auto-approve -var='yc_app_namespace=${INFRA_YC_APP_NAME}'
+    # - yc compute instance get $(terraform output -raw cluster_name)
+    # - yc managed-kubernetes cluster get-credentials "${INFRA_YC_APP_NAME}-k8s-cluster" --external
   #   - some
