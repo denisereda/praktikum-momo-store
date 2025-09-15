@@ -33,8 +33,9 @@ terraform-apply:
     - export PATH=$PATH:/root/yandex-cloud/bin
     # Создаем временный файл config.yaml из переменной окружения
     - echo "$YC_CONFIG_YAML" | base64 -d > config.yaml
-    - yc init --from-file=config.yaml
+    - yc init --profile config.yaml
     - yc vpc network list
+    - rm config.yaml  # Удаляем временный файл конфигурации
   script:
     - echo "Hello!"
     - export ${INFRA_AWS_ACCESS_KEY_ID}
