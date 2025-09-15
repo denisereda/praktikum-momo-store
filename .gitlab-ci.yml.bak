@@ -33,7 +33,7 @@ upload-chart:
   rules:
     - changes:
         - helm/**
-        - .gitlab-ci.yaml
+        - .gitlab-ci.yml
       when: always
     - when: never
   before_script:
@@ -55,7 +55,7 @@ deploy:
   rules:
     - changes:
         - helm/**
-        - .gitlab-ci.yaml
+        - .gitlab-ci.yml
       when: always
     - when: never
   before_script:

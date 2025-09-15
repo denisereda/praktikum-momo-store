@@ -21,7 +21,7 @@ terraform-apply:
   rules:
     - changes:
         - terraform/**
-        - .gitlab-ci.yaml
+        - .gitlab-ci.yml
       when: always
     - when: never
   before_script:
@@ -44,7 +44,7 @@ terraform-apply:
     - export AWS_ACCESS_KEY_ID=${INFRA_AWS_ACCESS_KEY_ID}
     - export AWS_SECRET_ACCESS_KEY=${INFRA_AWS_SECRET_ACCESS_KEY}
     - cd terraform
-    - cd terraform init
-    - cd terraform plan
+    - terraform init
+    - terraform plan
   # needs:
   #   - some
