@@ -66,10 +66,10 @@ frontend:
   ingress:
     tls:
       - hosts:
-          - "std-int-006-16.k8s.praktikum-services.tech"
+          - "momo-store.denisereda.ru"
         secretName: ingress-tls-cert
     rules:
-      - host: "std-int-006-16.k8s.praktikum-services.tech"
+      - host: "momo-store.denisereda.ru"
         http:
           paths:
             - path: /
