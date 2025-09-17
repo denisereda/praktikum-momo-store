@@ -67,7 +67,7 @@ frontend:
     tls:
       - hosts:
           - "momo-store.denisereda.ru"
-        secretName: ingress-tls-cert
+        secretName: momo-store-cert
     rules:
       - host: "momo-store.denisereda.ru"
         http:

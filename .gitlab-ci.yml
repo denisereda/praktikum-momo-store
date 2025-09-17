@@ -67,7 +67,9 @@ deploy:
     - yc config set folder-id ${INFRA_YC_FOLDER_ID}
     - yc config set cloud-id ${INFRA_YC_CLOUD_ID}
     - yc config set token ${INFRA_YC_TOKEN}
+    # Проверим связь с облаком
     - yc vpc network list
+    # Получим kubeconfig для дальнейшей работы через kubectl и helm
     - yc managed-kubernetes cluster get-credentials "${INFRA_YC_APP_NAME}-k8s-cluster" --external
     # Добавим адрес артефактория Helm в систему и обновим локальный индекс
     - helm repo add ${LOCAL_REPO_NAME} ${NEXUS_HELM_REPO_URL} --username ${NEXUS_REPO_USER} --password ${NEXUS_REPO_PASS}
@@ -76,7 +78,7 @@ deploy:
     - helm pull ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
     # - helm template ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} --set backend.secrets.SPRING_DATASOURCE_USERNAME.value=XXXXX
   script:
-    - helm upgrade --install ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
+    - helm upgrade --install ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} -n default
   needs:
     - upload-chart
     - build-backend

@@ -33,8 +33,6 @@ terraform-apply:
     - curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash
     - export PATH=$PATH:/root/yandex-cloud/bin
     # Создаем временный файл config.yaml из переменной окружения
-    # - echo "$YC_CONFIG_YAML" | base64 -d > config.yaml
-    # - yc init --profile config.yaml
     - yc config profile create default
     - yc config set folder-id ${INFRA_YC_FOLDER_ID}
     - yc config set cloud-id ${INFRA_YC_CLOUD_ID}
@@ -50,3 +48,25 @@ terraform-apply:
     # - yc compute instance get $(terraform output -raw cluster_name)
     # - yc managed-kubernetes cluster get-credentials "${INFRA_YC_APP_NAME}-k8s-cluster" --external
   #   - some
+# kubectl apply -f https://raw.githubusercontent.com/kubernetes/autoscaler/vpa-release-1.0/vertical-pod-autoscaler/deploy/vpa-v1-crd-gen.yaml
+
+# helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/ingress-nginx/chart/ingress-nginx \
+#    --version 4.13.0 \
+#    --untar && \
+# helm install ingress-nginx ingress-nginx/ingress-nginx \
+#   --namespace ingress-nginx \
+#   --create-namespace \
+#   --set controller.service.annotations."service\.beta\.kubernetes\.io/yandex-cloud-load-balancer-ip-version"=ipv4 \
+#   --set controller.service.annotations."service\.beta\.kubernetes\.io/yandex-cloud-load-balancer-type"=external \
+#   --set controller.service.loadBalancerIP=123.45.67.89 \
+#   --set controller.service.externalTrafficPolicy=Local
+
+# helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/ingress-nginx/chart/ingress-nginx --version 4.13.0 --untar && \
+# helm install ingress-nginx ingress-nginx/ \
+#   --namespace ingress-nginx \
+#   --create-namespace \
+#   --set controller.service.annotations."service\.beta\.kubernetes\.io/yandex-cloud-load-balancer-ip-version"=ipv4 \
+#   --set controller.service.annotations."service\.beta\.kubernetes\.io/yandex-cloud-load-balancer-type"=external \
+#   --set controller.service.annotations."service\.beta\.kubernetes\.io/yandex-cloud-load-balancer-address"=$STATIC_IP \
+#   --set controller.service.loadBalancerIP=$STATIC_IP \
+#   --set controller.service.externalTrafficPolicy=Local
