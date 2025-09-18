@@ -1,6 +1,6 @@
 global:
   appVersion: 0.0.0
-  ImagePullSecretsName: momo-store-docker-config-secret
+  ImagePullSecretsName: docker-config-secret
   imageRepoPath: "gitlab.praktikum-services.ru:5050/std-int-006-16/momo-store"
   revisionHistoryLimit: 12
   imagePullPolicy: Always
@@ -66,10 +66,10 @@ frontend:
   ingress:
     tls:
       - hosts:
-          - "std-int-006-16.k8s.praktikum-services.tech"
-        secretName: ingress-tls-cert
+          - "momo-store.denisereda.ru"
+        secretName: momo-store-cert
     rules:
-      - host: "std-int-006-16.k8s.praktikum-services.tech"
+      - host: "momo-store.denisereda.ru"
         http:
           paths:
             - path: /

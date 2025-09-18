@@ -3,7 +3,7 @@
 *.exe~
 *.dll
 *.so
-*.dylib
+*.lib
 
 # Test binary, built with `go test -c`
 *.test
@@ -18,5 +18,4 @@ vendor/
 .DS_Store
 
 # Secrets
-.env
-secrets.yaml
+*.env
