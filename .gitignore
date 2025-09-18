@@ -19,12 +19,3 @@ vendor/
 
 # Secrets
 *.env
-secrets.yaml
-terraform/secrets
-
-# Terraform "build" files
-terraform/.terraform.lock.hcl
-terraform/.terraform/
-
-# Сертификаты
-cert/

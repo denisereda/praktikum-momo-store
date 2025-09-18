@@ -32,7 +32,7 @@ upload-chart:
   image: alpine/helm:latest
   rules:
     - changes:
-        - helm/**
+        - helm/**/*
         - .gitlab-ci.yml
       when: always
     - when: never
@@ -54,7 +54,7 @@ deploy:
   image: alpine/helm:latest
   rules:
     - changes:
-        - helm/**
+        - helm/**/*
         - .gitlab-ci.yml
       when: always
     - when: never
