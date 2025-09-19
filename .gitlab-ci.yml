@@ -13,9 +13,9 @@ build-frontend:
   stage: build
   trigger:
     include: /frontend/.gitlab-ci.yml
-    strategy: depend # depend нужен, если какой-нибудь дочерний пайплайн свалился, мы знали, что общий пайплайн тоже идёт с ошибкой
+    strategy: depend
   only:
-    changes: # как только происходит изменение в папке frontend, запускается дочерний пайплайн, который лежит в этой папке
+    changes:
       - frontend/**/*
 
 build-backend:
@@ -24,7 +24,7 @@ build-backend:
     include: /backend/.gitlab-ci.yml
     strategy: depend
   only:
-    changes:  # как только происходит изменение в папке backend, запускается дочерний пайплайн, который лежит в этой папке
+    changes:
       - backend/**/*
 
 upload-chart:
@@ -76,7 +76,6 @@ deploy:
     - helm repo update
     # Стянем chart нужной версии
     - helm pull ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION}
-    # - helm template ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} --set backend.secrets.SPRING_DATASOURCE_USERNAME.value=XXXXX
   script:
     - helm upgrade --install ${RELEASE_NAME} ${LOCAL_REPO_NAME}/${CHART_NAME} --version ${VERSION} -n default
   needs:
@@ -85,4 +84,4 @@ deploy:
     - build-frontend
   environment:
     name: deploy
-    url: https://std-int-006-16.k8s.praktikum-services.tech/
+    url: https://momo-store.denisereda.ru/

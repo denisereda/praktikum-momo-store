@@ -1,0 +1,40 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="PcspA2daHIkx2hu_eYGg">
+    <mxGraphModel dx="2210" dy="843" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7xUoqNt47AZhw0DaqucW-5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillStyle=auto;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="-230" y="410" width="930" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="-jqvLwbVP9HmjAdCC7rn-1" value="https://nexus.praktikum-services.tech/" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="10" y="420" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-2" value="https://gitlab.praktikum-services.ru/std-int-006-16/momo-store/container_registry" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="420" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-3" value="https://gitlab.praktikum-services.ru/std-int-006-16/momo-store.git" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="470" y="420" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-6" value="https://gitlab.praktikum-services.ru/std-int-006-16/momo-store/-/pipelines" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-220" y="420" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-8" value="Yandex Cloud" style="rounded=0;whiteSpace=wrap;html=1;fillStyle=auto;dashed=1;align=left;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="-230" y="30" width="930" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-9" value="Object Storage:&lt;div&gt;Backets:&lt;/div&gt;&lt;div&gt;- momo-store-images (&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;1Gb&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- momo-store-tfstate (&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;1Gb&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Settings:&lt;/div&gt;&lt;div&gt;-&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot; class=&quot;fc-form-row-label__title&quot;&gt;Object read access: Public&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot; class=&quot;fc-form-row-label__title&quot;&gt;&lt;span class=&quot;fc-form-row-label__title&quot;&gt;- Object listing access: Restricted&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;-&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot; class=&quot;fc-form-row-label__title&quot;&gt;Read access to&amp;nbsp;settings&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;: Restricted&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;fc-form-row-label__title&quot;&gt;- Storage class: Standard&lt;/span&gt;&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;" parent="1" vertex="1">
+          <mxGeometry x="480" y="40" width="210" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-11" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Vault +&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Yandex KMS&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="190" y="60" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="7xUoqNt47AZhw0DaqucW-12" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Managed Service for Kubernetes&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="-210" y="60" width="390" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="8fVdgvJTZ5LGjGAJ7EPh-1" value="reg.ru&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;dns&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(denisereda.ru)&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="-390" y="260" width="130" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
